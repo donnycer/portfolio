@@ -1,0 +1,1187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="李雨蔓｜游戏编剧个人作品集">
+  <title>李雨蔓 · 游戏编剧</title>
+  <style>
+    :root {
+      --bg:#F7F3EA;
+      --surface:#EFE8DA;
+      --ink:#262321;
+      --ink-soft:#615C58;
+      --line:rgba(38,35,33,0.11);
+      --btn-shadow:2px 2px 0 rgba(38,35,33,0.14);
+      --btn-shadow-sm:1px 1px 0 rgba(38,35,33,0.14);
+      --fs-1:15.5px;
+      --fs-2:13.5px;
+      --font-main:"LXGW ZhenSong CL","霞鹜致宋 CL","霞骛致宋CL","LXGW ZhenSong","STSong","Songti SC","Noto Serif CJK SC",SimSun,serif;
+      --font-en:"Palatino Linotype","Adobe Garamond Pro",Georgia,serif;
+      color:var(--ink);
+      background:var(--bg);
+      font-family:var(--font-main);
+      font-size:var(--fs-1);
+      line-height:1.78;
+      scroll-behavior:smooth;
+    }
+
+    *{box-sizing:border-box;border-radius:0}
+    body,h1,h2,h3,h4,p,ul,dl,dd{margin:0}
+    body{min-width:0;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+    button{font:inherit;color:inherit;cursor:pointer}
+    a{color:inherit;text-underline-offset:.22em}
+    [hidden]{display:none!important}
+    :focus-visible{outline:1.5px solid var(--ink);outline-offset:2px}
+
+    .wrap{width:min(1140px,calc(100% - 48px));margin-inline:auto;padding-bottom:76px}
+
+    /* 顶部栏 */
+    .topbar{
+      width:100%;
+      display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;
+      gap:.75rem 1.5rem;
+      padding:24px 0 16px;
+      border-bottom:1px solid var(--line);
+    }
+    .brand{font-weight:700;font-size:var(--fs-1);letter-spacing:.06em;text-decoration:none}
+    .nav{display:flex;flex-wrap:wrap;gap:.35rem 1.25rem;font-size:var(--fs-2)}
+    .nav a{text-decoration:none;padding:.25rem .55rem}
+    .nav a:hover{background:var(--surface)}
+
+    /* 连续网页区块 */
+    .section-band{
+      width:100%;
+      padding-block:clamp(40px,5.2vw,60px);
+      border-bottom:1px solid var(--line);
+    }
+    .section-band:last-of-type{border-bottom:0}
+    .hero-band{padding-top:clamp(34px,4.5vw,52px)}
+
+    .section-head{
+      display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;
+      gap:.5rem 1rem;
+      margin-bottom:20px;
+    }
+    .section-title{font-size:var(--fs-1);font-weight:700;letter-spacing:.06em}
+    .section-note{font-size:var(--fs-2);color:var(--ink-soft)}
+
+    /* 01 首屏：左宽右窄（1.48fr : 1fr），四块上下齐平 */
+    .hero-grid{
+      display:grid;
+      grid-template-columns:minmax(0,1.48fr) minmax(0,1fr);
+      gap:24px 36px;
+      align-items:stretch;
+    }
+    .hero-col{
+      min-width:0;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      gap:20px;
+    }
+    .hero-bio{min-width:0}
+    .hero-name{font-size:clamp(1.95rem,2.9vw,2.4rem);font-weight:700;line-height:1.06;letter-spacing:.05em}
+    .hero-summary{
+      margin-top:16px;
+      font-size:var(--fs-1);
+      line-height:1.88;
+      text-align:justify;
+      text-justify:inter-ideograph;
+    }
+
+    /* 左下：四行长处（使用主字号，自然宽栏单行不折行） */
+    .hero-facts{
+      margin:0;
+      padding:2px 0;
+      list-style:none;
+      background:var(--surface);
+      display:grid;
+      min-width:0;
+    }
+    .hero-facts li{
+      padding:9px 16px;
+      border-bottom:1px solid var(--line);
+      font-size:var(--fs-1);
+      line-height:1.55;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .hero-facts li:last-child{border-bottom:0}
+    .fact-key{font-weight:700;color:var(--ink);margin-right:10px}
+    .fact-val{color:var(--ink-soft)}
+    .fact-val strong{color:var(--ink);font-weight:700}
+
+    /* 右上：背景等信息（收窄贴合，次字号，绝不裁切） */
+    .info-box{
+      background:var(--surface);
+      padding:10px 16px;
+      min-width:0;
+    }
+    .info-row{
+      display:grid;
+      grid-template-columns:2.7rem minmax(0,1fr);
+      gap:8px;
+      padding:7px 0;
+      border-bottom:1px solid var(--line);
+      font-size:var(--fs-2);
+      line-height:1.55;
+      align-items:baseline;
+    }
+    .info-row:last-child{border-bottom:0}
+    .info-k{font-weight:700}
+    .info-v{display:grid;gap:2px;min-width:0}
+    .info-line{display:block;white-space:nowrap}
+
+    /* 右下：真跳转按钮（主字号，按压质感） */
+    .hero-actions{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:14px;
+    }
+    .zine-btn{
+      display:flex;align-items:center;justify-content:center;
+      background:var(--surface);
+      border:0;
+      box-shadow:var(--btn-shadow);
+      padding:10px 12px;
+      font-size:var(--fs-1);
+      font-weight:700;
+      text-decoration:none;
+      white-space:nowrap;
+      transition:transform .12s ease,box-shadow .12s ease;
+    }
+    .zine-btn:hover{
+      transform:translate(1px,1px);
+      box-shadow:var(--btn-shadow-sm);
+    }
+    .zine-btn:active{transform:translate(2px,2px);box-shadow:none}
+
+    /* 02 工作与实践经历 */
+    .exp-list{display:grid;gap:8px}
+    .exp-node{background:var(--bg);padding:4px 0}
+    .exp-node.is-surface{background:var(--surface)}
+
+    .exp-trigger{
+      width:100%;
+      display:grid;
+      grid-template-columns:1.35rem minmax(0,1fr) auto;
+      gap:0 6px;
+      align-items:baseline;
+      text-align:left;
+      background:transparent;
+      border:0;
+      padding:12px 16px 6px;
+      font-size:var(--fs-1);
+    }
+    .exp-trigger:hover{opacity:.8}
+    .exp-arrow{font-size:var(--fs-2);user-select:none}
+    .exp-title{font-weight:700;min-width:0}
+    .exp-role-inline{font-weight:400;color:var(--ink-soft);margin-left:8px;font-size:var(--fs-2)}
+    .exp-tag-subtle{
+      display:inline-block;
+      margin-left:8px;
+      padding:0 6px;
+      background:var(--bg);
+      font-size:var(--fs-2);
+      font-weight:400;
+      color:var(--ink-soft);
+    }
+    .exp-node:not(.is-surface) .exp-tag-subtle{background:var(--surface)}
+    .exp-time{font-size:var(--fs-2);color:var(--ink-soft);white-space:nowrap}
+
+    .exp-children{
+      padding:2px 16px 13px calc(16px + 1.35rem + 6px);
+      display:grid;
+      gap:5px;
+    }
+    .exp-leaf{
+      font-size:var(--fs-2);
+      line-height:1.75;
+      padding:3px 0;
+      border-top:1px dashed var(--line);
+      text-align:justify;
+      text-justify:inter-ideograph;
+    }
+    .exp-leaf:first-child{border-top:0}
+
+    /* 03 个人技能 */
+    .skills-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .skill-box{background:var(--surface);padding:16px 18px;min-width:0}
+    .skill-box h3{
+      display:inline-block;background:var(--bg);
+      padding:2px 10px;font-size:var(--fs-2);font-weight:700;margin-bottom:10px;
+    }
+    .skill-box p{font-size:var(--fs-1);line-height:1.82;text-align:justify;text-justify:inter-ideograph}
+
+    /* 04 已上线作品节选 */
+    .tab-shell{min-width:0}
+    .tab-bar-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 14px;margin-bottom:14px}
+    .tabs{display:flex;flex-wrap:wrap;gap:6px}
+    .tab-btn{
+      background:var(--bg);border:0;border-bottom:1px solid var(--line);
+      padding:7px 14px;font-size:var(--fs-2);font-weight:500;line-height:1.35;white-space:nowrap;
+    }
+    .tab-btn:hover{background:var(--surface)}
+    .tab-btn[aria-selected="true"]{
+      background:var(--surface);font-weight:700;
+      border-bottom-color:var(--ink);
+    }
+
+    .tab-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-size:var(--fs-2)}
+    .seg-toggle{display:inline-flex;gap:4px}
+    .seg-toggle button{border:0;background:var(--bg);padding:5px 11px;font-size:var(--fs-2)}
+    .seg-toggle button[aria-pressed="true"]{background:var(--surface);font-weight:700}
+    .check-label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+    .check-label input{accent-color:var(--ink);inline-size:15px;block-size:15px}
+
+    .tab-panel{padding-top:8px;min-width:0}
+
+    .reader-split{display:grid;grid-template-columns:13.5rem minmax(0,1fr);gap:24px;align-items:start}
+    .scene-tree{background:var(--surface);padding:12px;min-width:0}
+    .scene-tree-head{
+      background:var(--bg);padding:4px 8px;font-size:var(--fs-2);font-weight:700;margin-bottom:8px;text-align:center;
+    }
+    .scene-tree-list{display:grid;gap:2px}
+    .scene-link{
+      display:block;width:100%;text-align:left;background:transparent;border:0;
+      border-bottom:1px solid var(--line);padding:7px 8px;font-size:var(--fs-2);line-height:1.45;
+    }
+    .scene-link:last-child{border-bottom:0}
+    .scene-link:hover,.scene-link[aria-current="location"]{background:var(--bg);font-weight:700}
+    .scene-link strong{display:block;font-size:var(--fs-2)}
+    .scene-link span{display:block;color:var(--ink-soft);font-size:var(--fs-2);margin-top:2px}
+
+    .script-col{min-width:0}
+    .script-head{padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:16px}
+    .script-head h3{font:700 var(--fs-1)/1.4 var(--font-en)}
+    .script-head h3[data-language="zh"]{font-family:var(--font-main)}
+    .script-head p{margin-top:6px;font-size:var(--fs-2);color:var(--ink-soft);text-align:justify;text-justify:inter-ideograph}
+
+    .scene-block{padding:14px 0;border-bottom:1px solid var(--line);scroll-margin-top:16px}
+    .scene-block:last-child{border-bottom:0}
+    .scene-meta{margin-bottom:10px}
+    .scene-tag{display:inline-block;background:var(--surface);padding:2px 8px;font-size:var(--fs-2);font-weight:700}
+    .scene-title{font-size:var(--fs-1);font-weight:700;margin-top:8px}
+    .scene-title[data-language="en"]{font-family:var(--font-en)}
+    .scene-ctx{font-size:var(--fs-2);color:var(--ink-soft);margin-top:2px}
+
+    .spk{display:block;margin:12px 0 2px;font-size:var(--fs-2);font-weight:700;letter-spacing:.06em}
+    .line{margin:7px 0;font-size:var(--fs-1);line-height:1.82;text-align:justify;text-justify:inter-ideograph}
+    .line[data-language="en"]{font:var(--fs-1)/1.6 var(--font-en);text-align:left}
+    .line.slot{background:var(--surface);padding:9px 13px;color:var(--ink-soft)}
+
+    .choice-box{margin:14px 0;background:var(--surface);padding:14px 16px}
+    .choice-head{display:inline-block;background:var(--bg);padding:2px 9px;font-size:var(--fs-2);font-weight:700;margin-bottom:8px}
+    .choice-opts{display:grid;gap:6px;margin-top:8px}
+    .choice-btn{
+      display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+      width:100%;text-align:left;background:var(--bg);border:0;
+      padding:8px 12px;font-size:var(--fs-2);
+    }
+    .choice-btn:hover{opacity:.85}
+    .choice-btn[aria-pressed="true"]{font-weight:700;box-shadow:inset 3px 0 var(--ink)}
+    .choice-price{font-size:var(--fs-2);padding:1px 7px;background:var(--surface);white-space:nowrap}
+    .branch-out{margin-top:10px;padding:10px 12px;background:var(--bg)}
+    .branch-tag{font-size:var(--fs-2);font-weight:700;margin-bottom:4px}
+
+    /* 05 个人作品 */
+    .works-layout{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:28px;align-items:start;min-width:0}
+    .works-tablist{display:grid;gap:4px;position:sticky;top:18px}
+    .works-tab{
+      text-align:left;white-space:nowrap;background:var(--bg);
+      border:0;padding:10px 16px;font-size:var(--fs-2);font-weight:500;line-height:1.35;
+    }
+    .works-tab:hover{background:var(--surface)}
+    .works-tab[aria-selected="true"]{
+      background:var(--surface);
+      font-weight:700;
+      box-shadow:inset 3px 0 var(--ink);
+    }
+    .works-panel{min-width:0;font-size:var(--fs-1);line-height:1.9}
+
+    .work-analysis{
+      background:var(--surface);
+      padding:14px 18px;
+      margin-bottom:22px;
+      font-size:var(--fs-1);
+      line-height:1.9;
+      text-indent:2em;
+      text-align:justify;
+      text-justify:inter-ideograph;
+    }
+
+    .work-prose{max-width:46rem}
+    .work-prose p{
+      margin:.95rem 0;
+      font-size:var(--fs-1);
+      line-height:1.9;
+      text-indent:2em;
+      text-align:justify;
+      text-justify:inter-ideograph;
+    }
+    .work-prose p:first-child{margin-top:0}
+    .prose-sep{text-align:center;margin:1.6rem 0;letter-spacing:.5em;color:var(--ink-soft);text-indent:0}
+
+    /* 《酢》树状设定 */
+    .zuo-tree{background:var(--surface);padding:10px 14px}
+    .zuo-group{border-bottom:1px solid var(--line)}
+    .zuo-group:last-child{border-bottom:0}
+    .zuo-toggle{
+      width:100%;display:flex;align-items:center;gap:8px;
+      background:transparent;border:0;text-align:left;
+      padding:10px 4px;font-weight:700;font-size:var(--fs-1);
+    }
+    .zuo-toggle:hover{opacity:.8}
+    .zuo-body{padding:2px 6px 14px 1.35rem;display:grid;gap:10px;font-size:var(--fs-1);line-height:1.9}
+    .zuo-subcard{background:var(--bg);padding:12px 16px;font-size:var(--fs-1);line-height:1.9}
+    .zuo-subcard strong{display:block;font-size:var(--fs-1);margin-bottom:4px}
+    .zuo-subcard p{font-size:var(--fs-1);line-height:1.9;text-align:justify;text-justify:inter-ideograph}
+    .zuo-subcard p.indent{text-indent:2em;margin:.55rem 0}
+    .zuo-subcard p.indent:first-of-type{margin-top:2px}
+    .zuo-subcard p.indent:last-of-type{margin-bottom:0}
+
+    /* 《兰因山》话剧排版与蛇之象征 */
+    .play-block{margin-bottom:14px;padding:16px 18px;background:var(--surface);font-size:var(--fs-1);line-height:1.9}
+    .play-act-pill{display:inline-block;background:var(--bg);padding:2px 10px;font-size:var(--fs-2);font-weight:700;margin-bottom:6px}
+    .play-meta{font-size:var(--fs-1);color:var(--ink-soft);margin-bottom:8px;text-align:justify;text-justify:inter-ideograph}
+    .play-dir{font-size:var(--fs-1);color:var(--ink-soft);margin:6px 0;text-align:justify;text-justify:inter-ideograph}
+    .play-line{display:grid;grid-template-columns:5.6rem minmax(0,1fr);gap:8px;margin:6px 0;font-size:var(--fs-1);line-height:1.9}
+    .play-spk{font-weight:700;font-size:var(--fs-1)}
+    .play-txt{text-align:justify;text-justify:inter-ideograph}
+
+    .snake-symbol{
+      margin-top:18px;
+      background:var(--surface);
+      padding:16px 18px;
+      font-size:var(--fs-1);
+      line-height:1.9;
+    }
+    .snake-symbol h4{font-size:var(--fs-1);font-weight:700;margin-bottom:8px}
+    .snake-symbol p{font-size:var(--fs-1);line-height:1.9;margin:.55rem 0;text-indent:2em;text-align:justify;text-justify:inter-ideograph}
+
+    .footer{
+      width:100%;
+      display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+      font-size:var(--fs-2);color:var(--ink-soft);
+      padding-top:18px;
+      border-top:1px solid var(--line);
+    }
+
+    @media(max-width:1080px){
+      .hero-facts li{font-size:clamp(11px,1.25vw,15.5px)}
+      .info-row{font-size:clamp(11px,1.18vw,13.5px)}
+    }
+
+    @media(max-width:860px){
+      .exp-trigger{grid-template-columns:1.35rem minmax(0,1fr)}
+      .exp-time{grid-column:2;margin-top:2px}
+      .reader-split{grid-template-columns:minmax(0,1fr);gap:18px}
+    }
+
+    @media(max-width:760px){
+      .hero-grid,.skills-grid,.works-layout{grid-template-columns:minmax(0,1fr);gap:18px}
+      .info-row{font-size:var(--fs-2)}
+      .hero-facts li{font-size:clamp(10.5px,2.55vw,14.5px)}
+      .works-tablist{position:static}
+    }
+
+    @media(max-width:600px){
+      .wrap{width:calc(100% - 28px)}
+      .section-band{padding-block:28px}
+      .info-box{padding:12px 14px}
+      .info-row{grid-template-columns:3rem minmax(0,1fr)}
+      .info-line{white-space:normal}
+      .hero-facts li{padding:8px 12px;font-size:clamp(10px,2.55vw,13.5px)}
+      .hero-actions{grid-template-columns:minmax(0,1fr)}
+      .play-line{grid-template-columns:4.6rem minmax(0,1fr)}
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="#top">李雨蔓 · 游戏编剧</a>
+      <nav class="nav" aria-label="主导航">
+        <a href="#intro">简介</a>
+        <a href="#work">工作与实践</a>
+        <a href="#skills">个人技能</a>
+        <a href="#samples">已上线作品节选</a>
+        <a href="#works">个人作品</a>
+      </nav>
+    </header>
+
+    <!-- 01 个人简介：左宽右窄，除姓名外统一使用两种字号 -->
+    <section class="section-band hero-band" id="intro" aria-labelledby="intro-title">
+      <div class="hero-grid">
+        <div class="hero-col">
+          <div class="hero-bio">
+            <h1 class="hero-name" id="intro-title">李雨蔓</h1>
+            <p class="hero-summary">苏州大学中国语言文学本科，主导出海互动叙事手游《My Stories》英文剧本原创与改编，兼备侦探 IP 非线性推理设计与多 Agent 辅助写作工作流搭建经验。</p>
+          </div>
+
+          <ul class="hero-facts" aria-label="核心长处">
+            <li><span class="fact-key">10 部原创 + 20+ 部改编</span><span class="fact-val">英文互动剧本独立交付，付费转化优异</span></li>
+            <li><span class="fact-key">5+ 部外稿审校定稿</span><span class="fact-val">重塑悬念与欧美表达，交付达标率 <strong>100%</strong></span></li>
+            <li><span class="fact-key">侦探 IP + 600+ Prompt</span><span class="fact-val">非线性案件推演与角色长上下文防漂移</span></li>
+            <li><span class="fact-key">多 Agent 工作流</span><span class="fact-val">辅助大纲推演与语法校对，效率提升 <strong>40%</strong></span></li>
+          </ul>
+        </div>
+
+        <div class="hero-col">
+          <div class="info-box" aria-label="基本信息">
+            <div class="info-row">
+              <span class="info-k">背景</span>
+              <span class="info-v">
+                <span class="info-line">苏州大学（211）· 唐文治书院 · 中国语言文学</span>
+                <span class="info-line">2021.09 – 2025.06 · GPA 3.8 / 4.0</span>
+              </span>
+            </div>
+            <div class="info-row">
+              <span class="info-k">语言</span>
+              <span class="info-v">
+                <span class="info-line">英语 CET-6（500+）· 校内英文均绩 3.9 / 4.0</span>
+              </span>
+            </div>
+            <div class="info-row">
+              <span class="info-k">现居</span>
+              <span class="info-v"><span class="info-line">上海</span></span>
+            </div>
+            <div class="info-row">
+              <span class="info-k">电话</span>
+              <span class="info-v"><span class="info-line"><a href="tel:13375281515">133-7528-1515</a></span></span>
+            </div>
+            <div class="info-row">
+              <span class="info-k">邮箱</span>
+              <span class="info-v"><span class="info-line"><a href="mailto:tattafisher@163.com">tattafisher@163.com</a></span></span>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a class="zine-btn" href="#works">浏览个人作品</a>
+            <a class="zine-btn" href="#samples">已上线作品节选</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 工作与实践经历 -->
+    <section class="section-band" id="work" aria-labelledby="work-title">
+      <div class="section-head">
+        <h2 class="section-title" id="work-title">工作与实践经历</h2>
+      </div>
+
+      <div class="exp-list" id="exp-tree">
+        <div class="exp-node is-surface">
+          <button type="button" class="exp-trigger" aria-expanded="true">
+            <span class="exp-arrow">▾</span>
+            <span class="exp-title">上海酷橙网络科技有限公司<span class="exp-role-inline">游戏编剧 / 编辑 ·《My Stories》</span></span>
+            <span class="exp-time">2026.06 – 至今</span>
+          </button>
+          <div class="exp-children">
+            <div class="exp-leaf">主导《My Stories》英文剧本创作，独立交付 10 部原创剧与 20+ 部改编剧，核心付费转化优异。</div>
+            <div class="exp-leaf">搭建“多 Agent 辅助写作 + 自动质检”工作流，提升大纲推演与语法校对效率 40%。</div>
+            <div class="exp-leaf">负责 5+ 部外部英文原稿审校与定稿，重塑悬念钩子与欧美表达，交付达标率 100%。</div>
+          </div>
+        </div>
+
+        <div class="exp-node">
+          <button type="button" class="exp-trigger" aria-expanded="true">
+            <span class="exp-arrow">▾</span>
+            <span class="exp-title">原壤（北京）智能科技有限公司<span class="exp-role-inline">AI 数据标注与模型训练协作</span><span class="exp-tag-subtle">兼职</span></span>
+            <span class="exp-time">2025.12 – 至今</span>
+          </button>
+          <div class="exp-children">
+            <div class="exp-leaf">参与大模型数据清洗与多轮对话标注，基于 RLHF 机制沉淀优质文本生成判定标准。</div>
+            <div class="exp-leaf">建立围绕逻辑性、事实幻觉与文学风格的多维度 Prompt 测评体系，识别工具能力边界。</div>
+          </div>
+        </div>
+
+        <div class="exp-node is-surface">
+          <button type="button" class="exp-trigger" aria-expanded="true">
+            <span class="exp-arrow">▾</span>
+            <span class="exp-title">美酷瑞（上海）人工智能科技有限公司<span class="exp-role-inline">游戏文案策划 · 研发部</span><span class="exp-tag-subtle">实习</span></span>
+            <span class="exp-time">2024.09 – 2024.11</span>
+          </button>
+          <div class="exp-children">
+            <div class="exp-leaf">负责侦探 IP 核心故事线与案件推演设计，结合叙事结构分析与分镜脚本保障推理沉浸感。</div>
+            <div class="exp-leaf">主导调优 600+ 角色互动 Prompt，校准语气与情绪曲线，解决长上下文人设漂移问题。</div>
+          </div>
+        </div>
+
+        <div class="exp-node">
+          <button type="button" class="exp-trigger" aria-expanded="true">
+            <span class="exp-arrow">▾</span>
+            <span class="exp-title">校园实践经历<span class="exp-role-inline">大创项目负责人 &amp; 苏州大学海外交流协会（SICA）中文部部长</span></span>
+            <span class="exp-time">2023.06 – 2025.06</span>
+          </button>
+          <div class="exp-children">
+            <div class="exp-leaf">大创《古句摩崖留岁月》项目负责人：主导苏州西部摩崖石刻考据与数字化归档，完成重点碑刻叙事化重构。</div>
+            <div class="exp-leaf">苏州大学海外交流协会（SICA）中文部部长：统筹国际周与跨文化活动，主笔 30+ 宣发文案并对接 30+ 组织。</div>
+          </div>
+        </div>
+
+        <div class="exp-node is-surface">
+          <button type="button" class="exp-trigger" aria-expanded="true">
+            <span class="exp-arrow">▾</span>
+            <span class="exp-title">小红书<span class="exp-role-inline">个人内容创作者</span></span>
+            <span class="exp-time">2023.08 – 至今</span>
+          </button>
+          <div class="exp-children">
+            <div class="exp-leaf">独立运营个人账号，单篇最高 15w+ 阅读、全站获赞藏 5000+，擅长提炼爆款钩子与 C 端网感。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 个人技能 -->
+    <section class="section-band" id="skills" aria-labelledby="skills-title">
+      <div class="section-head">
+        <h2 class="section-title" id="skills-title">个人技能</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>叙事创作与英文剧本</h3>
+          <p>擅长分支剧情架构、NPC 人设塑造与分镜脚本；英语 CET-6（500+），具备全英文剧本原创、审校及本地化能力。</p>
+        </div>
+        <div class="skill-box">
+          <h3>逻辑架构与分支推演</h3>
+          <p>擅长侦探 IP 非线性案件推演与换装/付费分支设计，将选项紧扣角色当下动机并做好后续回收。</p>
+        </div>
+        <div class="skill-box">
+          <h3>AI 提示词与工作流</h3>
+          <p>熟练运用 Claude / GPT / Gemini 搭建 Agent 工作流；掌握 Few-Shot 与角色 Prompt 调优，具 Vibe Coding 实操经验。</p>
+        </div>
+        <div class="skill-box">
+          <h3>视觉设计与内容网感</h3>
+          <p>熟练掌握 Photoshop、Illustrator、剪映等工具，具备文案功底、审美洞察与视觉包装能力。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 已上线作品节选 -->
+    <section class="section-band" id="samples" aria-labelledby="samples-title">
+      <div class="section-head">
+        <h2 class="section-title" id="samples-title">已上线作品节选 ·《My Stories》</h2>
+        <span class="section-note">保留双语切换与分支交互结构</span>
+      </div>
+
+      <div class="tab-shell">
+        <div class="tab-bar-row">
+          <div class="tabs" role="tablist" aria-label="已上线剧目节选" id="sample-tabs">
+            <button type="button" class="tab-btn" role="tab" data-chapter="A" aria-selected="true">A · The Last Tram</button>
+            <button type="button" class="tab-btn" role="tab" data-chapter="B" aria-selected="false">B · Closing Night</button>
+            <button type="button" class="tab-btn" role="tab" data-chapter="C" aria-selected="false">C · A Room with a View</button>
+          </div>
+
+          <div class="tab-tools">
+            <div class="seg-toggle" aria-label="语言切换">
+              <button type="button" data-language="en" aria-pressed="true">英文原文</button>
+              <button type="button" data-language="zh" aria-pressed="false">中文</button>
+            </div>
+            <label class="check-label"><input id="all-options" type="checkbox">展开全部分支</label>
+          </div>
+        </div>
+
+        <div class="tab-panel">
+          <div class="reader-split">
+            <aside class="scene-tree" aria-label="选段目录">
+              <div class="scene-tree-head">选段跳转</div>
+              <div class="scene-tree-list" id="scene-index"></div>
+            </aside>
+            <div class="script-col" id="manuscript"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 个人作品 -->
+    <section class="section-band" id="works" aria-labelledby="works-title">
+      <div class="section-head">
+        <h2 class="section-title" id="works-title">个人作品</h2>
+      </div>
+
+      <div class="works-layout">
+        <div class="works-tablist" role="tablist" aria-label="个人作品列表" id="work-tabs">
+          <button type="button" class="works-tab" role="tab" data-work="zuo" aria-selected="true">《酢》· 科幻 · 世界观</button>
+          <button type="button" class="works-tab" role="tab" data-work="wish" aria-selected="false">《一个女儿的愿望》· 现背 · 角色独白</button>
+          <button type="button" class="works-tab" role="tab" data-work="roads" aria-selected="false">《条条大路》· 武侠 · 首章群像</button>
+          <button type="button" class="works-tab" role="tab" data-work="play" aria-selected="false">《兰因山》· 现背 · 命题剧本</button>
+          <button type="button" class="works-tab" role="tab" data-work="beholder" aria-selected="false">《Be, holder》· 游戏叙事理解</button>
+        </div>
+
+        <div class="works-panel" id="work-panel"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>李雨蔓 · 游戏编剧</span>
+      <a href="#top">回到顶部 ↑</a>
+    </footer>
+  </div>
+
+  <script>
+    /* =========================================================================
+     * 1. 工作与实践经历折叠控制（默认全部展开）
+     * ========================================================================= */
+    (function () {
+      const tree = document.getElementById('exp-tree');
+      tree.addEventListener('click', (e) => {
+        const btn = e.target.closest('.exp-trigger');
+        if (!btn) return;
+        const node = btn.closest('.exp-node');
+        const body = node.querySelector('.exp-children');
+        const arrow = btn.querySelector('.exp-arrow');
+        const isOpen = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+        body.hidden = isOpen;
+        arrow.textContent = isOpen ? '▸' : '▾';
+      });
+    })();
+
+    /* =========================================================================
+     * 2. 已上线作品节选（《My Stories》双语与分支结构）
+     * ========================================================================= */
+    (function () {
+      const CHAPTERS = {
+        A: {
+          code: 'A',
+          enTitle: 'The Last Tram',
+          zhTitle: '末班电车',
+          premise: {
+            en: 'The last tram diverts unexpectedly; the two decide to walk back together.',
+            zh: '末班电车临时改道，两人决定一起走回去。'
+          },
+          scenes: [
+            {
+              id: 'a-s1',
+              tag: 'SCENE 01',
+              title: { en: '[Scene 01 Placeholder]', zh: '［第一场占位］' },
+              context: { en: '[Location & Mood Slot]', zh: '［场次时间与环境占位］' },
+              blocks: [
+                { type: 'slot', en: '[Stage Direction Slot]', zh: '［舞台指示占位］' },
+                { type: 'slot', speaker: 'CHARACTER', en: '[Dialogue Line Slot]', zh: '［人物对白占位］' },
+                {
+                  type: 'choice', id: 'a-c1', heading: { en: 'OUTFIT CHOICE', zh: '换装分支' },
+                  prompt: { en: '[Outfit / Prop Choice Prompt]', zh: '［换装选择触发提示］' },
+                  options: [
+                    { letter: 'A', price: { en: 'Free', zh: '免费' }, label: { en: '[Free Option]', zh: '［免费选项］' }, branch: { en: '[Free branch reaction]', zh: '［免费分支反应］' } },
+                    { letter: 'B', price: { en: 'Paid', zh: '付费' }, label: { en: '[Paid Option]', zh: '［付费选项］' }, branch: { en: '[Paid branch reaction + payoff setup]', zh: '［付费分支反应与回收伏笔］' } }
+                  ]
+                }
+              ]
+            },
+            {
+              id: 'a-s2',
+              tag: 'SCENE 02',
+              title: { en: '[Scene 02 Placeholder]', zh: '［第二场占位］' },
+              context: { en: '[Decision & Payoff Beat]', zh: '［分支选择与回收节点］' },
+              blocks: [
+                {
+                  type: 'choice', id: 'a-c2', heading: { en: 'NARRATIVE CHOICE', zh: '剧情分支' },
+                  prompt: { en: '[Dialogue / Action Choice Prompt]', zh: '［剧情抉择提示］' },
+                  options: [
+                    { letter: 'A', price: { en: 'Free', zh: '免费' }, label: { en: '[Free Option]', zh: '［免费选项］' }, branch: { en: '[Free consequence]', zh: '［免费分支结果］' } },
+                    { letter: 'B', price: { en: 'Paid', zh: '付费' }, label: { en: '[Paid Option]', zh: '［付费选项］' }, branch: { en: '[Paid consequence + payoff]', zh: '［付费分支结果与回收］' } }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        B: {
+          code: 'B',
+          enTitle: 'Closing Night',
+          zhTitle: '闭幕夜',
+          premise: {
+            en: 'An old theatre is about to close, and there is one more thing to settle before the final show.',
+            zh: '旧剧院即将关门，演出前还有一件事得办。'
+          },
+          scenes: [
+            {
+              id: 'b-s1',
+              tag: 'SCENE 01',
+              title: { en: '[Scene 01 Placeholder]', zh: '［第一场占位］' },
+              context: { en: '[Backstage Setting]', zh: '［后台场次占位］' },
+              blocks: [
+                { type: 'slot', en: '[Stage Direction Slot]', zh: '［舞台指示占位］' },
+                {
+                  type: 'choice', id: 'b-c1', heading: { en: 'NARRATIVE CHOICE', zh: '剧情分支' },
+                  prompt: { en: '[Choice Prompt]', zh: '［选项提示］' },
+                  options: [
+                    { letter: 'A', price: { en: 'Free', zh: '免费' }, label: { en: '[Free Option]', zh: '［免费选项］' }, branch: { en: '[Free response]', zh: '［免费分支回应］' } },
+                    { letter: 'B', price: { en: 'Paid', zh: '付费' }, label: { en: '[Paid Option]', zh: '［付费选项］' }, branch: { en: '[Paid response]', zh: '［付费分支回应］' } }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        C: {
+          code: 'C',
+          enTitle: 'A Room with a View',
+          zhTitle: '错入观景台',
+          premise: {
+            en: 'The city observatory reopens, only for the two to take the wrong entrance.',
+            zh: '城区观景台重新开放，两人却走错了入口。'
+          },
+          scenes: [
+            {
+              id: 'c-s1',
+              tag: 'SCENE 01',
+              title: { en: '[Scene 01 Placeholder]', zh: '［第一场占位］' },
+              context: { en: '[Observatory Entrance]', zh: '［观景台入口占位］' },
+              blocks: [
+                { type: 'slot', speaker: 'CHARACTER', en: '[Dialogue Slot]', zh: '［对白占位］' },
+                {
+                  type: 'choice', id: 'c-c1', heading: { en: 'NARRATIVE CHOICE', zh: '剧情分支' },
+                  prompt: { en: '[Choice Prompt]', zh: '［选项提示］' },
+                  options: [
+                    { letter: 'A', price: { en: 'Free', zh: '免费' }, label: { en: '[Free Option]', zh: '［免费选项］' }, branch: { en: '[Free response]', zh: '［免费分支回应］' } },
+                    { letter: 'B', price: { en: 'Paid', zh: '付费' }, label: { en: '[Paid Option]', zh: '［付费选项］' }, branch: { en: '[Paid response]', zh: '［付费分支回应］' } }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      };
+
+      const state = { chapter: 'A', lang: 'en', showAll: false, selected: {} };
+      const tabs = Array.from(document.querySelectorAll('#sample-tabs .tab-btn'));
+      const langBtns = Array.from(document.querySelectorAll('#samples .seg-toggle button'));
+      const allBox = document.getElementById('all-options');
+      const sceneIndex = document.getElementById('scene-index');
+      const manuscript = document.getElementById('manuscript');
+
+      function esc(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function render() {
+        const ch = CHAPTERS[state.chapter];
+        const lang = state.lang;
+        tabs.forEach((b) => b.setAttribute('aria-selected', b.dataset.chapter === state.chapter ? 'true' : 'false'));
+
+        const introId = `${ch.code.toLowerCase()}-intro`;
+        const idxItems = [`<button type="button" class="scene-link" data-target="${introId}" aria-current="location"><strong>${lang === 'en' ? 'PROLOGUE' : '开篇'}</strong><span>${esc(lang === 'en' ? ch.enTitle : ch.zhTitle)}</span></button>`];
+        ch.scenes.forEach((sc) => idxItems.push(`<button type="button" class="scene-link" data-target="${sc.id}"><strong>${esc(sc.tag)}</strong><span>${esc(sc.title[lang])}</span></button>`));
+        sceneIndex.innerHTML = idxItems.join('');
+
+        const scenesHtml = ch.scenes.map((sc) => {
+          const blocksHtml = sc.blocks.map((b) => {
+            if (b.type === 'slot') {
+              const sp = b.speaker ? `<span class="spk">${esc(b.speaker)}</span>` : '';
+              return `${sp}<p class="line slot" data-language="${lang}">${esc(b[lang])}</p>`;
+            }
+            if (b.type === 'choice') {
+              const sel = state.selected[b.id];
+              const btns = b.options.map((o, i) => `
+                <button type="button" class="choice-btn" data-cid="${esc(b.id)}" data-idx="${i}" aria-pressed="${sel === i ? 'true' : 'false'}">
+                  <span><strong>${esc(o.letter)}.</strong> ${esc(o.label[lang])}</span>
+                  <span class="choice-price">${esc(o.price[lang])}</span>
+                </button>
+              `).join('');
+
+              let branchHtml = '';
+              if (state.showAll) {
+                branchHtml = b.options.map((o) => `
+                  <div class="branch-out">
+                    <div class="branch-tag">${lang === 'en' ? `Option ${o.letter}` : `选项 ${o.letter}`}</div>
+                    <p class="line" data-language="${lang}">${esc(o.branch[lang])}</p>
+                  </div>
+                `).join('');
+              } else if (typeof sel === 'number' && b.options[sel]) {
+                const o = b.options[sel];
+                branchHtml = `
+                  <div class="branch-out">
+                    <div class="branch-tag">${lang === 'en' ? `Selected (${o.letter})` : `已选（${o.letter}）`}</div>
+                    <p class="line" data-language="${lang}">${esc(o.branch[lang])}</p>
+                  </div>
+                `;
+              }
+
+              return `
+                <div class="choice-box">
+                  <span class="choice-head">${esc(b.heading[lang])}</span>
+                  <p class="line" data-language="${lang}">${esc(b.prompt[lang])}</p>
+                  <div class="choice-opts">${btns}</div>
+                  ${branchHtml}
+                </div>
+              `;
+            }
+            return '';
+          }).join('');
+
+          return `
+            <div class="scene-block" id="${esc(sc.id)}">
+              <div class="scene-meta">
+                <span class="scene-tag">${esc(sc.tag)}</span>
+                <div class="scene-title" data-language="${lang}">${esc(sc.title[lang])}</div>
+                <div class="scene-ctx">${esc(sc.context[lang])}</div>
+              </div>
+              ${blocksHtml}
+            </div>
+          `;
+        }).join('');
+
+        manuscript.innerHTML = `
+          <div class="script-head" id="${introId}">
+            <h3 data-language="${lang}">${esc(lang === 'en' ? ch.enTitle : ch.zhTitle)}</h3>
+            <p>${esc(ch.premise[lang])}</p>
+          </div>
+          ${scenesHtml}
+        `;
+      }
+
+      tabs.forEach((b) => b.addEventListener('click', () => { state.chapter = b.dataset.chapter; render(); }));
+      langBtns.forEach((b) => b.addEventListener('click', () => {
+        state.lang = b.dataset.language;
+        langBtns.forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+        render();
+      }));
+      allBox.addEventListener('change', () => { state.showAll = allBox.checked; render(); });
+      manuscript.addEventListener('click', (e) => {
+        const btn = e.target.closest('.choice-btn');
+        if (!btn) return;
+        const cid = btn.dataset.cid;
+        const idx = Number(btn.dataset.idx);
+        if (state.selected[cid] === idx && !state.showAll) delete state.selected[cid];
+        else state.selected[cid] = idx;
+        render();
+      });
+      sceneIndex.addEventListener('click', (e) => {
+        const btn = e.target.closest('.scene-link');
+        if (!btn) return;
+        const target = document.getElementById(btn.dataset.target);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          Array.from(sceneIndex.querySelectorAll('.scene-link')).forEach((x) => {
+            if (x === btn) x.setAttribute('aria-current', 'location');
+            else x.removeAttribute('aria-current');
+          });
+        }
+      });
+
+      render();
+    })();
+
+    /* =========================================================================
+     * 3. 个人作品
+     * ========================================================================= */
+    (function () {
+      function esc(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      const WORKS = {
+        zuo: function () {
+          return `
+            <p class="work-analysis">这个世界观构想的核心，是把“行星时间四十二年相当于人类五天”的流速差做成剧情的底层引擎。因为时间差过大，先遣队短短几十天的滞留，在当地文明眼里便成了跨越数百年的神迹，双方也几乎无法靠直接对话交流，只能依托童谣、物质和预言传递信息。于是我顺着这条物理规则，拆出三组性格与立场完全相反的先遣队员：有人因为看清土著朝生暮死而毁掉返航凭据、用疫病的谎言去阻挡外星采矿；有人因一口“酸味”的认知裂隙而负起教化责任；也有人只把降神当作消遣。玩家一开始以为是在找失联同伴、查清疫病，走完这条双线时间轴后才会发现，所谓神明降临和疫病，其实都是高等文明不由分说介入之后留下的宿命闭环。</p>
+
+            <div class="zuo-tree">
+              <div class="zuo-group">
+                <button type="button" class="zuo-toggle" aria-expanded="true"><span>▾</span><span>核心规则与开篇悬念</span></button>
+                <div class="zuo-body">
+                  <div class="zuo-subcard">
+                    <strong>降落反差</strong>
+                    <p class="indent">你是一名太空救援队成员，正在乘飞船去往一颗遥远的荒芜矿脉行星。先遣队不久前失去了联络，你的任务是找到他们并带回家。可当你做好面对凶险环境的一切准备降落时，迎面摇着尾巴走来的却是一只可爱的小狗——而它会在初降落的半天（行星四年）内迅速衰老并死去。</p>
+                  </div>
+                  <div class="zuo-subcard">
+                    <strong>时间流速差与沟通媒介</strong>
+                    <p class="indent">星球人的半辈子（四十二年）等于人类五天（一天 ≈ 十五秒；四百年 ≈ 一个半月）。由于时间过得飞快，先遣队的行动天然显出“永恒性”，成为当地居民眼中的“神”。受制于时间差，外来人尽量不与当地居民以日常对话交流，更多诉诸物质、童谣与预言等媒介。</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="zuo-group">
+                <button type="button" class="zuo-toggle" aria-expanded="true"><span>▾</span><span>先遣队分化与诅咒真相</span></button>
+                <div class="zuo-body">
+                  <div class="zuo-subcard">
+                    <strong>失联机制：三份验证凭据</strong>
+                    <p class="indent">先遣队降落期间发现星球外围舰队巡游，又逢短暂风暴，遂决定封闭联络设备、伪装成遭遇空难的过路人以探查内幕。六人两两分组考察三片区域，飞船的三份联络暨身份验证凭据分由三组保管，缺一不可重启返航。鄂辟毁掉了己方的那一份，先遣队彻底失去与外界的联系。</p>
+                  </div>
+                  <div class="zuo-subcard">
+                    <strong>鄂辟 &amp; 鄂守｜谎言屏障与牺牲</strong>
+                    <p class="indent">鄂辟目睹原住民如同类一般朝生暮死，不甘心在数百次死亡后变得麻木、将欲望美饰为好奇，销毁凭据后抑郁自戕（“神依据欲望将我们派遣至此，我们却凭借好奇心将其本质美饰为与欲望无关的东西；姐姐，让我带着所有的虚伪离开吧。”）。她的话语进入童谣成为“神于未来”的预言。妹妹鄂守在荒原放牧（小狗即其牧羊犬后代），将姐姐的死宣传为“星球疫病”的结果并声称自己也已感染，以此打消星际政府的采矿来意，让蚕食最后价值的人成为谎言的奴隶。</p>
+                  </div>
+                  <div class="zuo-subcard">
+                    <strong>穆广饶 &amp; 阿尔法｜文化介入的伦理负罪</strong>
+                    <p class="indent">当地人献上食物时，穆广饶本能觉得太酸，阿尔法吃不出味道，本地人则识别不出何为“酸”。意识到已向文明抛下超越时代的困惑后，面对居民渐生的争端，二人决定留下引导当地文明不致停滞——阿尔法凭借大数据推演大方向，穆广饶则在伦理人情上作调整（“一个文明的五千年，只是两年，只是我们漫长人生的几十分之一。我们至少应该负起这么多的责任。”）。</p>
+                  </div>
+                  <div class="zuo-subcard">
+                    <strong>孔、翠子与当地人 X｜欲望与宿命信号</strong>
+                    <p class="indent">孔严格执行任务寻找矿脉与修复方案；能力超群的翠子只将先遣队当作一份工作，觉得扮演神明不久便觉厌烦，为防孔独自离开而把通讯设备握在手中，两人分道扬镳。当地人 X 观测到星际航线后，用荣誉驱动人们在玻璃月持续星际巡游并向外发射信号——这束跨越数百年、被救援舰轻松捕获的信号，让“我”的到来化作撞开诅咒封印的最后一环。</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="zuo-group">
+                <button type="button" class="zuo-toggle" aria-expanded="true"><span>▾</span><span>双线时间轴（主观日 / 行星纪年）</span></button>
+                <div class="zuo-body">
+                  <div class="zuo-subcard">
+                    <p>DAY 1（8年）：先遣队降落。</p>
+                    <p>DAY 15（120年）：鄂辟自尽，临终话语被记录并融入童谣。</p>
+                    <p>DAY 18（144年）：鄂守以姐妹二人的死亡筑起“星球疫病”壁垒。</p>
+                    <p>DAY 35（280年）：X 发出信号，被“我”接收。</p>
+                    <p>DAY 40（320年）：翠子巡逻中遇到 X。</p>
+                    <p>DAY 45（360年）：新历 78 年 4 月 9 日，“我”降落。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        },
+
+        wish: function () {
+          const paras = [
+            '我为母亲感到可怜。她管理女儿的招数很愚蠢，远不及丈夫高明，方方面面围追堵截个遍，也不及男人几句轻飘飘的威胁那样发挥着长久效用。瞧她，站在女儿跟前，相扑似的，又拽着她的手，像玩木偶戏那样，逗弄得女儿笑个不停，可还是什么目的也没达成。她于是变通地换了个法子，带着骄傲揭露这大笑后的心虚，抨击，抨击。直至又傻又固执的失败者捶打起她的胸脯，或是另一次出拳向她的小腿，她这才什么都停下，只是叫着，哎呦、哎呦，一言不发地愤愤走开了。眼下，那短促哎呦的回音久久回荡着，倒让我宁愿有战胜的光辉能把人从头到脚给洗礼一遍，使这罪恶的、受辱的心情得以隐匿。',
+            '对于这种暴力倾向的发现，我也免不得有些糊里糊涂的。难道是儿童时期发育不完善的后遗症？儿时，只要谁打了我，我就立刻说动自己回上相应份额的伤害。一个巴掌、一条胸前的血痕、一道手腕上的伤口……我确信我一定对母亲回以了很平等的疼痛，这才愿意模仿起她的健忘症，一切如常地过日子。但对于父亲，我绝想不到我能带给他什么伤害。早先，用来惩罚我的暴力带有他从军人生活中照搬来的一些特征：暑假作业没有写完，就吊在门梁上反省；玩儿过了门禁，就用跪在墙角的时长来进行等值的补偿；不想上辅导班，拖也要拖去；不懂得父母苦心，只要用晾衣杆把小腿抽到红肿就能无师自通。睚眦必报的我对此怎么能无动于衷？原来是母亲的训诫与阻拦让我去接受了，我应恪守为人子的本分，如上暴力都具有良好的初衷。因而，当我每每止不住泪花地提起母亲罔顾我意志而辱没我品性的委屈，却又能将幼时父亲拿菜刀横在我手前假意剁下的往事视作从此对金钱审慎万分的滑稽溯源。我真为母亲感到可怜，谁来替她辩护呢？她的控制欲望、她的囤积癖好、她自认不幸福的生活，明明也有着同样良好的初衷，可有谁拦在过女儿面前，督导她不许抗拒母亲的一番好意呢。',
+            '我真不愿承认这个角色属于我。成年后，品德渐渐修养完全，我也尽量去避免为自己感到可怜。承认自己所受到的伤害是虐待而只能对此表露出无奈与忧伤，这对有创造能力的所有成人来说都是有害的。但偏偏竟真的有人连这也非要看个清楚。那是我上医院体检的一次，二十一岁的姑娘，母亲还像只骄傲的老母鸡似地领着她走。从A科室出来，听从着医生的指示她这就排在了B科室的队伍里，全然不知坐在C科室对面的母亲正为她排着队，就将要在几百号人面前大叫她的名字，指责她愚蠢、不知变通了。我记得我死站在原地使她拉不动我时说：我就是这样的人。也记得母亲愤愤走开后前面那人的感叹：我绝对不能这样强迫我的孩子啊，太固执了。为什么叫我给听到？原来是对着我说的。带着屈辱与悲哀，我一句话也不能回复，否则脆弱的泪水就要将我也同化得透明。我不满她这样帮助我指责我的母亲，仿佛我遭受的是一种不必需的、只有关母亲自己愿望的虐待，而我对母亲历来的关爱与恻隐则显得真心错付。',
+            '将母亲指责了一通，我心里仍然找不到爽快。成年后，父亲逐渐隐于幕后，只用表达期望和自我伤害来激发我内心的亏欠，他最常以“我不跟你多说”来没收对方的发言权，而他最常做的事则是将同样的埋怨日复一日、年复一年地说上许多遍。他害母亲必须用暴力和强迫来使自己被感知到，母亲又这样害了我。我很想也一并可怜我的父亲，他不是坏人，母亲的回击和我的个性对他的本性也造成了伤害，但我又怕自己是不是上了亏欠的当，我晓得一个男人的本性。对于这样一个用一起指责母亲作为他关爱我的交换的父亲，我不能罔顾好意地过多指责——从他的阴谋中我难道什么都没获得吗？但这阴谋的可耻，使我对母亲的一切指责都永远不可能是爽快的。',
+            '审慎的暴力是失权者唯一的招数。当发现拒绝永远等于不识好人心的愚蠢，苦笑永远带有欢乐的意味，人们就免不得只好沉默，而沉默，不知为何又永远鼓动着一种说服的欲望。母亲从中寻找到了她的生活法则，她用言语和肉体的暴力从女儿身上找到了她的权力；女儿却幻想着人人平等、权力不等于暴力的新世界，尽管她最终发觉人必须活在用暴力抵御失权的此世里。多想问，那么希望自己被听到的人，为什么不能听到别人？不去听到别人的人，也不想自己被听到吗？母亲、父亲，谁愿意坐在我的对面诚挚地回答我？我总是说出我的心情，而没有人回应。于是，既不可能被听到，又不愿再去听到别人，只好对着一切噪声，出拳，出拳。我如今患上了夜晚清醒白天睡觉的毛病，大约正是尽可能维护这仅有的安宁。'
+          ];
+          return `
+            <p class="work-analysis">这是为代号“胡”的二十一岁角色写的人物小传。我没有用第三人称去同情她的遭遇，而是让她自己开口，用近乎冷静的自嘲去拆解母亲的“愚蠢”与父亲的“体面”。这种先替施压者辩护、再猛然扯开伤口的内心独白，最能显出角色口吻里的刺与防备——她不是只会哭诉的受害者，而是一个习惯在心里精准计较疼痛、在医院百人队伍里死站着说“我就是这样的人”、靠昼夜颠倒守住安静的强硬角色。</p>
+            <div class="work-prose">${paras.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
+          `;
+        },
+
+        roads: function () {
+          const part1 = [
+            '漕帮小师弟进福思城时，一身短打，一头密丛，端的个天地间来去自如；漠北潘大侠出福思城时，腰间多了一条布袋，肩头多了一团包袱，百姓夹道相送、好似真有天地大的威风，他却只城头一望，快马匆匆去了。',
+            '此次回漕帮，是有要紧事知会帮内各长老。船只在运河上行驶数日，潘展乐一望见渡口上红色旗帜，便运气纵身、从船头飘进了议事堂。',
+            '三位副帮主已一一入了座，帮主凫嘴獭也将将走进庭院。潘展乐原想速把边关始末道个清清楚楚，谁知刚开口，雨上蝶放下茶杯，却是堵了他的话、又朝他盘问起来。“好一个漠北潘大侠！”话中打趣之意连翡翠蛙也听得侧首感叹：“是，如今师弟名声甚广，我等屈居水中亦有听闻。”可这哪里是眼线伏于五湖四海之天下大帮的实话！',
+            '潘小师弟倒也不羞，只说：“我嘴向来笨，师姐师哥若实在想听话本，乔装寻间饭舍就去了，或有谁遭仇家追打，水中潜行至临江茶馆也无不可。”一时堂内荡开些笑骂，凫嘴獭亦连连称怕了这嘴皮子。直至堂上风尘客拆开包袱、取出金胎龙纹浮雕盘，堂内才陡然静了下来。',
+            '“接下来的话才是非听我说不可的，”大侠掂了掂手中宝物，“漠北异族，已上运河盗宝，此乃我遇了贵人，从一商贩手中寻回的。也正因此，机缘巧合得了一个名号。”见四下无声，终于将来龙去脉讲得干净。',
+            '一声嗤笑最先传出，方才掺和着逗乐的佛魔鳖这时正了神色，摇晃身形讥讽道：“弹丸之地，宵小之徒，还当他是何等能耐！”翡翠蛙和雨上蝶则对视一眼，悄声交换推测：“羊呙国还想开战不成？”“一国仇怨虽小，但恐怕是做了漠北的托词。”“如今与整个漠北大战么…漕帮可隔岸观火否？”“两头为难，我们虽非鱼肉，但也不算刀俎，却做一块案板两面遭罪。况且到你我师门这支，哪个不是土生土长华夏人？当朝的买卖做了这么久，江湖人也难免生出几分忠义。”“这倒不错。”“那么……”',
+            '雨上蝶思忖片刻，站起身朝前拱手，“帮主，朝廷上月送来的招安令尚存在永弛阁中。”凫嘴獭心下了然，“遣些核心帮众隐退江湖潜伏着吧。”又特别望向鳖、蛙二人嘱咐，“那些资产该藏藏、该处理处理，此后朝野中人多嘴杂，漕帮处处受制，已不是从前你我快意之时。”',
+            '潘展乐本就有归朝报国之心，听到自己竟成了了愿的契机，也是一腔热血：“大师哥！那便再允我守漠北去吧！”正副帮主四人挨个看了过来，狐疑一片，个玩水的总出关也不怕被旱死？漠北不算漕帮的地盘，连最近的水驿都隔着一座城。怎的刚刚拦下重大事故、前途无量的小师弟急着守漠北？他们一定错过了哪里。',
+            '出了议事堂，潘展乐紧紧布带，抱着包袱回了房。雨上蝶却早在桌前坐着，一碗茶快见了底。“数日不见，师姐轻功大有所成。”潘展乐放下包袱，也倒碗茶牛饮起来。“乐大侠，你可骗不过我。”雨上蝶轻敲其碗，又变出两把箭镞，逗得小师弟急匆匆摸起包袱瞧起碗。“师姐！”“快和我说说，到底怎么回事？方才听你提起贵人便想再追问，却让那伙子人打断了。碗和箭镞我摸到手了，均是寻常军中制式，无甚可值得起收藏，还有那带子，像是素布的？”',
+            '小师弟折服。“送布带的有同乡之谊，送饭碗的有同庚之幸，漠北之事多亏二位出手相助，我先前所言贵人也正是他们。军中弩兵，有两把箭镞并不奇怪。张大师，我想你与此二人也有缘分，你看我算得准不准？”雨上蝶还有话要说，潘展乐已栽倒在床榻上，瓮瓮道：“烦请张大师闲时算算天气，瞧我哪日能启程出关啊。”雨中蝶也翩跹而去，只余判词悠悠：“出一道关又进一道关，何不两处立下两道关！”'
+          ];
+          const part2 = [
+            '黄雨婷在火边缓缓擦着木弩，铁皮关节处堆积的油脂块被一点点碾化，显出油润光泽。这天寒地冻的日子一过去，家乡的射猎大会差不多便到了，也不知此番会是谁拔得头筹，弄些稀奇玩意儿豁人耳目。冠军么，她做过，一只棕熊便使五虎后人、黄岩小将扬了名。但这倒没什么，只是作添头那两盒鸊鹈膏尤其透亮，而大漠炎炎，水鸟无迹，算来已足足三年没用上过了……这么想着，也便没顾得上同营的盛李豪正起身朝她走来。',
+            '“放饭了。”盛李豪长手长脚没个自在，微微俯下的身子顿了顿，又硬使它舒展开。明明深思熟虑良久，却崩出来个如此词不达意的日常招呼，眼下他这个总没甚所谓的战友一定是没听懂自己的意思了。“一起去吧？”黄雨婷回过神，将弩小心收进布中，又寻了件正事与少男谈论。“那羊咼侦察兵有说什么吗？”盛李豪挠挠头，眼光别向熊熊燃烧的寒夜野火，“依旧咬定是漕帮监守自盗。”“哈，”少女抬眼看到这么个神色，发出点儿少有的轻快声音，“你不喜欢这个结果。”盛李豪蜷起四肢坐在这狡黠一条的战友身边，趁黄雨婷给布包系结时深深地望着她，“你也喜欢潘展乐，对不对？”',
+            '“军中众人都喜爱他，我更以为他是当今一比一的英雄。文将军令你我日夜轮守问询，自不是期待这个结果。”盛李豪又快又急避开黄雨婷的回望，瞧着某处端出个正襟危坐姿态，黄雨婷便也顺着他眺望远山：“是，此次羊呙兵独独咬着潘兄不放，反倒使了个下等的计策。他武功盖世却实在赤诚，不应做出这样的事。”其后，盛李豪咕噜着回了些什么，黄雨婷却仿佛一概没有听清，只是凝望沙洲，像能从那儿瞧出只戏水的鸟。一时四下静寂，只余月夜下火舌毕剥，旋出丝丝的卷来。',
+            '忽地，少女闪身扑倒同伴，偏头盯着沙山阴影处道：“又或者，你我不希望他是这样的人。”'
+          ];
+          return `
+            <p class="work-analysis">这篇首章要解决的是“多人物快速立住且各自怀揣算盘”。上半段借回帮议事把五位人物聚在同一空间：由雨上蝶放下茶杯堵话、佛魔鳖嗤笑试探、凫嘴獭顺势点破朝廷招安，三言两语就摆明了帮派内外的站位与分寸；随后再借箭镞、饭碗和素布带三样小物引出“贵人”悬念，自然转场到边塞寒夜擦弩的另一对人物。从大堂众声喧哗切到野火边的沉默拉扯，主要靠动作和没说透的台词把暗线接上。</p>
+            <div class="work-prose">
+              ${part1.map((p) => `<p>${esc(p)}</p>`).join('')}
+              <div class="prose-sep" aria-hidden="true">* * *</div>
+              ${part2.map((p) => `<p>${esc(p)}</p>`).join('')}
+            </div>
+          `;
+        },
+
+        play: function () {
+          const acts = [
+            {
+              title: '序声',
+              meta: '',
+              lines: [
+                { dir: '（电话铃声响，家人：怎么不接电话？刚消息看到了吗？大四了还没个奋斗方向，你对未来到底有规划吗？）' },
+                { sp: 'A', txt: '（快速）我这几天一直忙，哪里顾得上看手机啊。（烦躁）哎呀，妈，你看我都这么忙了，怎么会没有规划呢？（声音慢慢低下）只是，一切都差一点，一切都差一点而已……（嘟囔）要是……一切重来？也许就不会是现在这样了吧。（失落）' }
+              ]
+            },
+            {
+              title: '第一幕',
+              meta: '场景：大学校园 - 毕业典礼现场｜角色：实习代表、她（A）、学生组织成员甲、学生组织成员乙',
+              lines: [
+                { dir: '（灯光亮起，实习代表站在讲台上，满怀激情地发表演讲。）' },
+                { sp: '实习代表', txt: '三年之期已到！过去三年的学习与积累，只等待社会实习的检验！我代表大家庄严承诺：我将以积极的姿态迎接实习的挑战！【热烈的鼓掌声】' },
+                { dir: '（A在台下暗自腹诽，对实习代表的言辞感到不屑。）' },
+                { sp: 'A', txt: '（嘟囔）能别代表我讲这种话吗？三年的学习与积累？我敢说我获得了五千节水课、十万篇推送，你敢说出你都获得了什么吗？' },
+                { sp: '成员乙', txt: '（没听清）什么？' },
+                { sp: '成员甲', txt: '（把头凑过来）A，马上咱们去山上团建，要不要买点吃的？' },
+                { sp: '成员乙', txt: '（皱皱眉头）又去哪儿团建？都大四了，不去行吗？' },
+                { sp: '成员甲', txt: '（期待）兰因山啊！我听说那儿有个寺庙挺灵的，这实习又没着落，想着干脆拜一拜嘛！' },
+                { sp: '成员乙', txt: '（不情愿）那我不去，不信这个。' },
+                { sp: 'A', txt: '（长叹气）有咱们挑的份吗？今年综测制度一改，志愿时长又不够了，熬了三年还差这一下子吗？' },
+                { sp: 'A/甲/乙', txt: '（叹气）' },
+                { dir: '（下场时经过海报板。）' }
+              ]
+            },
+            {
+              title: '中场 · 兰因山',
+              meta: '角色：她（B）、学生组织成员甲/乙',
+              lines: [
+                { dir: '（B一个人侧站在台上。）' },
+                { sp: '成员甲/乙', txt: '（只有声音杂乱交织）B，你没事儿吧！这蛇有毒吗？学姐、师傅、120——' },
+                { sp: 'B', txt: '（猝地倒下，又缓缓站起来）' }
+              ]
+            },
+            {
+              title: '第二幕',
+              meta: '场景：大学校园 - 实验室｜角色：她（A）、科研团队成员甲、科研团队成员乙',
+              lines: [
+                { dir: '（A坐在实验室里写着实验报告，科研团队成员甲、乙接连收拾东西准备离开。）' },
+                { sp: '科研成员甲', txt: '（收拾东西）11点了，你还不走吗？' },
+                { sp: '科研成员乙', txt: '（边收拾东西边打趣）咱们大卷王可是连着三年暑假把图书馆当家，区区11点算什么~' },
+                { sp: 'A', txt: '（头也不抬）我还有组数据没跑完，再等等吧。' },
+                { sp: '科研成员甲', txt: '（伸了伸懒腰）我是熬不住了，前两天我去拿体检报告，你猜怎么着，做了CT、超声和血检，最后居然说我胃疼只是压力大！' },
+                { sp: '科研成员乙', txt: '我这儿还有个学弟上学上得抑郁了呢！不过A，你是本科生，没必要这么拼命的，还是以身体为重吧！' },
+                { sp: 'A', txt: '（抬头）学姐，我知道你们关心我，不过马上保研就要提交材料了，我得赶快把项目做个收尾~' },
+                { dir: '（科研团队成员甲、乙准备离场，走到舞台侧边）' },
+                { sp: '科研成员甲', txt: '对了！周末咱们去山上住两天吧！天天熬夜也该休息休息！' },
+                { sp: '科研成员乙', txt: '说好了啊，到时候我来东校门接你，拖也把你拖去。' },
+                { sp: 'A', txt: '（深呼吸）好的，但我只能去一天，周日我得打保研材料，周一要统一盖章。' },
+                { dir: '（二人对视苦笑，一同离场）' },
+                { sp: 'A', txt: '（写了会儿报告，停笔，自言自语）而且我现在躺床上也睡不着啊，对我这种人而言，要么睡觉，要么焦虑……' },
+                { sp: 'A', txt: '（突然疑惑，站起来踱步）我这种人…？当初重来一遍大学生活时不是想好了只要成为这种成功的人就会快乐吗？怎么现在是这个样子？' },
+                { dir: '（A的手机响了）' },
+                { sp: '家人', txt: '看到你们学校官博的新推送啦！国奖，真厉害，我就知道你能行！当初你要是听我的去考文化课，肯定能……' },
+                { dir: '（A不耐熄灭手机屏幕，收东西准备走。下台路过海报板。）' }
+              ]
+            },
+            {
+              title: '中场 · 兰因山',
+              meta: '角色：她（B）、科研团队成员甲/乙',
+              lines: [
+                { dir: '（B一个人侧站在台上。）' },
+                { sp: '科研成员甲/乙', txt: '（只有声音杂乱交织）这蛇没毒，排了血应该就好了。哎哎，扶着点儿，她要倒了……' },
+                { sp: 'B', txt: '（猝地倒下，又缓缓站起来）' }
+              ]
+            },
+            {
+              title: '第三幕',
+              meta: '场景：大学校园 - 宿舍｜角色：她（A）、舍友甲、舍友乙、家人',
+              lines: [
+                { dir: '（A坐在床上。）' },
+                { sp: '舍友甲', txt: '（进宿舍）今天老刘开位置签到，说不签平时分扣光，给你发消息你是不是没看到？' },
+                { sp: 'A', txt: '睡觉呢。不管怎么说身体最重要了，每天必须要睡饱8小时啊！' },
+                { sp: '舍友乙', txt: '（走进来）你不熬夜打塞尔达到四点，不就什么都赶上了？' },
+                { sp: 'A', txt: '（笑）昨晚通主线呢，中途掐断多没意思。而且，就算扣光也还是能及格嘛！' },
+                { sp: '舍友甲/乙', txt: '（摇头叹气）' },
+                { dir: '（A开始翻手机，点开家人发来的语音消息，自动按顺序播放。）' },
+                { sp: '家人', txt: '艺考已经过去了，你要这件事把你打倒在地一辈子倒地不起吗？' },
+                { sp: '家人', txt: '算我求你了，能不能不要当一天和尚撞一天钟？' },
+                { sp: '家人', txt: '你看隔壁王阿姨家的孩子，直接硕博连读，多神气哦……' },
+                { sp: 'A', txt: '（按开语音条回复）人家什么真实情况会和你说？你以为人家真那么风光快乐？我跟你说，烦心事一堆不提，小病小灾那么一茬茬，过得太难受了！' },
+                { sp: '家人', txt: '（秒回）得了吧，你就是酸人家！' },
+                { dir: '（A有点生气，不回了。）' },
+                { sp: '舍友甲', txt: '下周一实习动员，你找好下家了吗？' },
+                { sp: 'A', txt: '（一上头）下家？我还不如出家呢我！' },
+                { sp: '舍友乙', txt: '人家只收研究生吧？' },
+                { sp: 'A', txt: '我……我……打杂还不够了？我这周末就上山！' },
+                { sp: '舍友甲', txt: '（打趣）萨摩利山？' },
+                { sp: 'A', txt: '那是萨托利山（塞尔达里的山脉）……不是，我就去附近那个兰因山。' }
+              ]
+            },
+            {
+              title: '中场 · 兰因山',
+              meta: '角色：她（B）、比丘尼',
+              lines: [
+                { dir: '（B一个人侧站在台上。）' },
+                { sp: '比丘尼', txt: '（飘飘然路过，站在B身侧，面向观众）你站在这里做什么？' },
+                { sp: 'B', txt: '（严肃）我在想。我发现了奇怪的事情。' },
+                { sp: '比丘尼', txt: '（和蔼迟缓）愿意和我说说吗？' },
+                { sp: 'B', txt: '（严肃）我总是被蛇咬。' },
+                { sp: '比丘尼', txt: '（和蔼迟缓）什么蛇？' },
+                { sp: 'B', txt: '（严肃）一只总在咬我的蛇。' },
+                { sp: '比丘尼', txt: '（逐渐疑惑，上下扫视）咬你了？' },
+                { sp: 'B', txt: '（严肃）我还活着。' },
+                { sp: '比丘尼', txt: '（十分疑惑）那找它干嘛？' },
+                { sp: 'B', txt: '（严肃）不被咬。' },
+                { sp: '比丘尼', txt: '（走到B面前，正对她）施主，我有点没懂你的意思。但是建议你不要执念于这种愤恨，看起来你没有被蛇咬，干嘛要追着一条小小生灵不放呢？' },
+                { sp: 'B', txt: '（有点生气地盯着她）是它追着我不放！我已经被咬好几次了，每一次都以为自己能重启一种快乐的人生，可是我现在还是，还是不快乐！' },
+                { sp: '比丘尼', txt: '（怅然长叹）孩子，过去的就过去吧，即便它可能没来过，然后且自新、改性情……' },
+                { sp: 'B', txt: '（打断）能不能别讲这些奇怪的话，我都不知道怎么写。' },
+                { sp: '比丘尼', txt: '休恋逝水，苦海回身，早悟兰因。这是我寺在本市旅游资源大改造中的重要文化依托，小红书上多少人打卡呢，你来我们兰因寺为啥连这都不知道。' },
+                { sp: 'B', txt: '（瞪了一会儿比丘尼）哎呦！脚踝又疼了！' },
+                { sp: '比丘尼', txt: '你，着凉了。' }
+              ]
+            },
+            {
+              title: '第四幕',
+              meta: '场景：大学校园 - 社团招新现场｜角色：她（A）、她（B）',
+              lines: [
+                { dir: '（A、B面向彼此，后面是一个个社团摊位。后面是海报板。）' },
+                { sp: 'A', txt: '（惆怅）曾经偶尔会想，如果我从一开始就一门心思地做一件事，会不会就不是那样一种可悲的样子？' },
+                { sp: 'B', txt: '（灵光一现）就像我们小学上辅导班的时候。我们明明想学音乐，但妈妈说学习围棋的孩子会更聪明。' },
+                { sp: 'A', txt: '（叹气）如果我们没有选择围棋而是选择我们热爱的小提琴，没准我们能坚持更久、真的会有一技之长。' },
+                { sp: 'B', txt: '（回忆）还有我们初中时出去春游，我们明明想要去湖边大声朗诵诗歌，可是又那么害怕出丑……刚好朋友那边狼人杀缺人，我们也就跟着去了。' },
+                { sp: 'A', txt: '（后悔）后来我们觉得尴尬，不再练朗诵，朗诵的功底也就越来越弱了。' },
+                { sp: 'B', txt: '（声音渐低）再后来我们参加艺考……' },
+                { sp: 'A', txt: '（别过头去）如果我们那天选择骑车而非坐地铁，或许即便选择了表演也可以走进中戏……' },
+                { sp: 'B', txt: '（冷静下来）在我们的新世界里，我们对这份从小到大的热爱简直是避之如毒蛇了。' },
+                { sp: 'A', txt: '（失落）可那份隐痛是真的，那份不舍也是真的。' },
+                { sp: 'B', txt: '（陈述）有太多的重启的机会，而我们总是过别人所过。' },
+                { sp: 'A', txt: '（质问）何时我们能想自己所想？何时我们能活自己所活？' },
+                { sp: 'B', txt: '（点头）此刻，正是此刻。' },
+                { sp: 'A', txt: '（对视）此刻，正是此刻。' },
+                { dir: '（B快速走向台后，揭下东吴剧社的海报，走到台前递给A。两个人相望。）' }
+              ]
+            }
+          ];
+
+          const bodyHtml = acts.map((act) => {
+            const lines = act.lines.map((item) => {
+              if (item.dir) return `<p class="play-dir">${esc(item.dir)}</p>`;
+              return `<div class="play-line"><span class="play-spk">${esc(item.sp)}</span><span class="play-txt">${esc(item.txt)}</span></div>`;
+            }).join('');
+            const meta = act.meta ? `<p class="play-meta">${esc(act.meta)}</p>` : '';
+            return `<div class="play-block"><span class="play-act-pill">${esc(act.title)}</span>${meta}${lines}</div>`;
+          }).join('');
+
+          return `
+            <p class="work-analysis">写剧本对我来说，不只是把台词写顺，更是设计场上听得到、看得到的节奏。这个剧本用两条线交错推进：一边是毕业典礼、深夜实验室和宿舍语音轰炸组成的现实压力，一边是兰因山上不断被蛇咬伤的中场独白。前几幕每次离场都会路过那块海报板，声音、灯光和重复跌倒的动作都在为最后一幕铺垫——直到 A 和 B 站到一起揭下剧社海报，所有前面的压抑才在舞台动作里真正落了地。</p>
+            ${bodyHtml}
+            <div class="snake-symbol">
+              <h4>蛇之象征</h4>
+              <p>1. 对未知的原始恐惧——她其实始终无法接受步入社会，无法接受自己独立处理自己的生活。</p>
+              <p>2. 对心存欲望之人的诱惑——她接受了蛇的第二个选项，没有死掉而是重新演绎起她的欲望；也因此，当她在两次循环均遭遇失败后，从不堪的已知中失去了对“新生活必然美好”的信仰，也丧失了步入第三次循环的能力。</p>
+              <p>3. 强大的力量——她的潜意识化身为蛇一次又一次地咬向自己的脚踝，一举击破自己曾如阿克琉斯般自顾自信赖却毫不反省的弱点，这正是一种强大的心灵力量对她的召唤。当她能够从加入话剧社等自己感兴趣、真正掌握了主动选择权的行动中获得自己坚信的幸福，她也就真正强大，无所谓外界的杂音。</p>
+            </div>
+          `;
+        },
+
+        beholder: function () {
+          const paras = [
+            '1984年，Be Holder。',
+            '“游戏包含的内容可能不适合所有年龄段，或不宜在工作期间访问；玩家已经将游戏标记为：‘暴力’。”在访问《Beholder》游戏主页前，首先对其游戏性质进行阐释的，正是这样一条平台警告。不过，这并不意味其中包括饱含恶意的血腥内容。主控卡尔·斯坦会像这样辩解：即便有血迹斑斑，也无非是庞大机器运转中不幸的旁余，合乎规范、捍卫真理，与邪恶大相径庭。1984年，在一切开始时，一位刚刚接任不称职前房东的管理员正是怀着此般雄心壮志来到一栋供九户人家居住的公寓。接下来，他将一次次重复怀念这时的美好幻想，直到真正救下重病的女儿、将儿子引向职业正途，以及使妻子的生活、信仰等全部需求得到肯定与满足；最好，也没有遗忘保存极权体制下张弛有度的良心。',
+            '《Beholder》是一款发行于2017年的策略模拟游戏，主线任务如上述所言——作为极权政府安插进公寓的管理员，主控在家庭困境之外，担负着时刻窥视租户生活细节的使命——与《1984》有着高度雷同。不过，尽管我认为其以绝妙的文学性对人内在中最为高深之物发动攻势，但《Beholder》并不是一份对标准小说作品的游戏改编，也显然不能被作为一份散文或诗歌作品加以考察。视觉小说类游戏中不存在环环相扣如斯的策略分支，它的游戏文案部分也以事实陈述为主，撰写得相当朴实，没有任何试图为一切归因的总结性语句。那么，那个使游戏也能像文学一般扣人心弦的共享特质到底是什么？',
+            '是擅用隐喻暗示、线索勾连的叙事技巧吗？毕竟，叙事游戏最狡诈的诡计在于：即便一切文本都尚未露面，但选择的重量感已经被设定好参数；从美术到配乐，从过场动画的陡然巨变到按下交互按钮前沉寂的黑幕，它全身每一寸都受人为打造，却仍能堂堂正正地将创作者的表达隐没进交互者的体验与选择，等待玩家在一次次遍历中将命运真正抛向心灵。而玩家究竟是在哪重视角的考量下震颤不止，到头来也大可忽略不计，因为亲手做出选择后的余震，已是一种来势汹汹、劈头盖脸的终极问责。',
+            '“原住民”席默尔夫妇曾有着和谐的生活，直到政府从他们身上剥夺了公寓所有权，并命令主控对他们进行驱赶。在我开启的前五局游戏中，卡尔·斯坦给了他们三种不同的结局：没有完成救助以至二人不得不无家可归，误使上级对席默尔女士产生警惕并抓捕她入监狱、席默尔先生自己搬走，以及最终成功使他们远航。而在最后这似乎完美的处境中，却刻着另一家住户的悲哀：卡尔·斯坦偷走商人亲人的遗物并换取船票送给席默尔，商人回家后无比崩溃而精神失常。于是，在新一轮游戏中，为维持商人的平静生活，我选择了另一种使他们远航的方法。起航十余天后，当我带着志得意满的救世主心态操劳于其它的事业中，卡尔·斯坦得知了接驳船在风暴中遇难的消息。',
+            '叙事技巧，它似乎的确在期待我们失语、脱力的那刻讶然，它为此精密计划，使我们渴望卸下有色眼球、真正向内伸出一只全知、全能而又终究全然落空的“上帝之手”，从而在不知所措中默默顺从于灵魂的自我判决。打通全成就、获得好结局又如何，在此外的n-1个存档里，在你或自以为是、或茫然无知的拨动下，伪装成命运的叙事意图还是将无数生活搅弄得面目全非，对你不负责任地开起玩笑。可是，整个拯救席默尔夫妇的行动，难道只是出自一种源于游戏意志的自反性的建构？我这么做是为了给卡尔·斯坦一个抽离的气口吗？制作组又为什么非让我晕眩不可？',
+            '当更多的文本处于生产或生育进行时、更多的现象涌入文学考察的范畴，一种最基本的素质将作为门槛聊胜于无地自觉守卫起文学审美性的绿地。这意味着某种共通之物必要首先让一切心灵臣服，而后再分配进入各类表达之中。伍尔夫在论“小说的艺术”时提到：“故事是文学有机体中最低级的一种……小说的中心是人物，而人物的核心是他的‘人性’。”正是对人性的呈现使文学能一路走过人心的走廊，它照出相似的面孔使读者亲切，又照出殊异的面孔使读者了然。不过，文学最动人的质素亦不来自对人性的分类与罗列，它以看清生活细节细腻捏造下依旧彼此交流无碍的人性本身见长。卡尔·斯坦在家庭困境中殚精竭虑的不安、在道德困境中两相为难的矛盾，使我们面见自己在未来或过去某个时刻的爆发。就像游戏制作组在说明中留下的注解：“你是极权机器中的一个齿轮！但你仍然可以选择坚持你的人性并与其他人产生共鸣。”这时，交互者感受到自己也正走过那一条心的回廊，体会着它如何一点点压缩，又爆发出更悲壮的力量。',
+            '读者该如何意识到反乌托邦社会离自己的生活真正只有一步之遥？读者必须成为加入文本生活的人。只有用五感和理智去发现周遭每一处不寻常的叙事停顿，努力将注意力从作者构思中突出的“重点”移开，才能迎来政治暴力本身最坦诚的亮相。当文学和游戏都在叙述一个“beholder”（旁观者）的故事，游戏默默拆开了使玩家“be holder”（成为保持平衡者）的“彩蛋”——它通过技术化手段将玩家投映在原先的文本世界里，在继承“不对劲”的情节之外，还使“不对劲”内化成为下一次行动前的犹疑与惊惧。玩家不再是以史为鉴，而真实面临居住进一个崭新社会的陌生处境；邻居不再是某个或可爱或丑陋的多面孔角色，TA成为那个总在摩擦与和解中与你交往的立体的人……当玩家不得不处理这样一个人的命运转向——尤其这转向大约与自己相关，那么，文学中最宝贵的母题也便在切肤的痛楚中被引渡到人的心灵。道德困境激发抉择，而抉择是人性最鲜明的体现。'
+          ];
+          return `
+            <p class="work-analysis">做叙事游戏久了会发现，交互感并不只来自文案华丽与否。这篇评析想讨论的是，《Beholder》的文本其实写得很克制，甚至只陈述事实，却能让人反复震颤——关键在于制作组把道德抉择的代价写进了策略分支和“n-1 个存档”的落空感里。当你偷走商人的遗物去换席默尔夫妇的船票，或者绕开这步却迎来接驳船遇难，玩家才真正被推离安全区，从旁观者变成了承担选择后果的人。</p>
+            <div class="work-prose">${paras.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
+          `;
+        }
+      };
+
+      const tabs = Array.from(document.querySelectorAll('#work-tabs .works-tab'));
+      const panel = document.getElementById('work-panel');
+      let current = 'zuo';
+
+      function renderWork(key) {
+        current = key;
+        tabs.forEach((b) => b.setAttribute('aria-selected', b.dataset.work === key ? 'true' : 'false'));
+        panel.innerHTML = WORKS[key]();
+      }
+
+      tabs.forEach((btn) => btn.addEventListener('click', () => renderWork(btn.dataset.work)));
+
+      panel.addEventListener('click', (e) => {
+        const toggle = e.target.closest('.zuo-toggle');
+        if (!toggle) return;
+        const body = toggle.nextElementSibling;
+        const arrow = toggle.querySelector('span');
+        const open = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+        body.hidden = open;
+        arrow.textContent = open ? '▸' : '▾';
+      });
+
+      renderWork(current);
+    })();
+  </script>
+</body>
+</html>
